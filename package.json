@@ -1,0 +1,55 @@
+{
+  "name": "@free-search/mcp",
+  "version": "0.1.0",
+  "description": "Keyless web search MCP server \u2014 free multi-engine search/fetch/probe tools for AI coding agents (Claude Code, Cursor, Copilot, any MCP host). No API keys, no accounts. Alias of free-mcp-search.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "free-search-mcp": "./bin/free-search.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "claude-code",
+    "cli",
+    "cline",
+    "codex",
+    "coding-agent",
+    "copilot",
+    "cursor",
+    "keyless",
+    "llm",
+    "mcp",
+    "mcp-server",
+    "multi-engine",
+    "no-api-key",
+    "search-engine",
+    "web-search"
+  ],
+  "files": [
+    "bin/",
+    "LICENSE",
+    "README.md",
+    "llms.txt"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "free-search-core": "0.2.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terry2010/free-search-mcp.git"
+  },
+  "homepage": "https://github.com/terry2010/free-search-mcp",
+  "bugs": "https://github.com/terry2010/free-search-mcp/issues",
+  "scripts": {
+    "test": "node --test test/mcp.test.js",
+    "prepack": "npm install --no-audit --no-fund --silent",
+    "test:e2e": "node --test test/e2e.test.js",
+    "test:artifact": "node scripts/artifact-test.mjs"
+  },
+  "bundleDependencies": [
+    "free-search-core"
+  ]
+}
