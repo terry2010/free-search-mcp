@@ -6,7 +6,9 @@
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
 
 
-Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API keys, no accounts. Scoped-name alias of [free-mcp-search](https://www.npmjs.com/package/free-mcp-search): same engine chain, same `free_*` tools, scoped package name for hosts that prefer scoped identifiers.
+Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API keys, no accounts. **Canonical MCP shell of the free-search family** — all family plugins and host configs reference this package. `free_*` tool names, scoped package name.
+
+Siblings: [free-mcp-search](https://www.npmjs.com/package/free-mcp-search) (unscoped alias, same tools) and [@websearch/mcp](https://www.npmjs.com/package/@websearch/mcp) (`web_*` name series) — same engine chain, released in lockstep.
 
 Part of the [free-search](https://github.com/terry2010/free-search) family.
 
@@ -25,7 +27,7 @@ One MCP server, every harness. Dedicated zero-approval plugins exist for most ho
 
 Zero keys, zero accounts, works with any model — including local and non-US models that hosted search tools abandon.
 
-*(The `antigravity-free-search` and `warp-free-search` repos exist but are frozen — zero-investment side products. Note: the dedicated plugin repos above wrap the `free-mcp-search` sibling — this package is the direct-config path for any MCP host.)*
+*(The `antigravity-free-search` and `warp-free-search` repos exist but are frozen — zero-investment side products. Note: the dedicated plugin repos above wrap this canonical package — it is also the direct-config path for any MCP host.)*
 
 ## Install
 
@@ -83,7 +85,7 @@ URLs corroborated by multiple engines rank first; the trailer reports per-engine
 No. All 25 engines are keyless — no signup, no credit card, nothing to rotate. Optional engine keys only widen coverage.
 
 **`@free-search/mcp` vs `free-mcp-search` vs `free-search` — which package do I want?**
-All serve the same 25-engine chain with `free_*` tool names. This package is the **scoped-name alias** — pick it when the host or registry policy prefers scoped identifiers. `free-mcp-search` is the unscoped main shell (most host plugins wrap it). `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. For a terminal CLI use `npm i -g free-search`.
+`@free-search/mcp` (this one) is the **canonical MCP shell** — all family plugins reference it; pick it for new MCP host configs. `free-mcp-search` is the unscoped alias with identical `free_*` tools (use it only if a config already points there). `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. For a terminal CLI use `npm i -g free-search`.
 
 **How is this different from the search built into my AI host?**
 Built-in search is usually a single backend that rate-limits or region-blocks silently. This server chains 25 engines with failure-aware fallback and adds consensus fan-out that ranks URLs corroborated by multiple independent engines.
@@ -98,11 +100,11 @@ Breaking news (consensus fan-out structurally favors established pages) and guar
 
 One engine layer, many ways to use it — pick yours:
 
-**This repo** — `@free-search/mcp` on npm: scoped-name alias of the main MCP shell (`free_*` tools).
+**This repo** — `@free-search/mcp` on npm: **the canonical MCP shell** — every family plugin's MCP config points here.
 
 **More npm packages** (all keyless, all MIT):
 
-- **MCP servers** — `free-mcp-search` (main shell — most host plugins wrap this), `@websearch/mcp` (sibling with `web_*` names), `free-search` flagship also serves MCP via `--mcp`
+- **MCP servers** — `free-mcp-search` (unscoped alias — same `free_*` tools), `@websearch/mcp` (sibling with `web_*` names); `free-search` flagship also serves MCP via `--mcp`
 - **Terminal CLIs** — `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
 - **Native plugins** — `kilo-free-search` (Kilo), `opencode-free-search` (opencode editor), `pi-free-search` (pi agent: `pi install npm:pi-free-search -l`)
 - **[free-search-core](https://github.com/terry2010/free-search-core)** — the shared engine library everything here is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.

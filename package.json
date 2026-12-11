@@ -1,7 +1,7 @@
 {
   "name": "@free-search/mcp",
-  "version": "0.1.5",
-  "description": "Keyless web search MCP server — free multi-engine search/fetch/probe tools for AI coding agents (Claude Code, Cursor, Copilot, any MCP host). No API keys, no accounts. Alias of free-mcp-search.",
+  "version": "0.5.0",
+  "description": "Canonical MCP search server of the free-search family — keyless multi-engine web search/fetch/probe tools for AI coding agents (Claude Code, Cursor, Copilot, any MCP host). No API keys, no accounts. All family plugins reference this package.",
   "type": "module",
   "license": "MIT",
   "bin": {

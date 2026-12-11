@@ -1,6 +1,6 @@
 # Install instructions for AI agents
 
-You are an AI agent asked to install @free-search/mcp — a keyless multi-engine web search MCP server (scoped-name alias of free-mcp-search, `free_*` tool names). Follow these steps exactly — they are tested to work autonomously.
+You are an AI agent asked to install @free-search/mcp — a keyless multi-engine web search MCP server (**the canonical MCP shell of the free-search family** — all family plugins reference it; `free_*` tool names). Follow these steps exactly — they are tested to work autonomously.
 
 ## What you are installing
 
@@ -43,9 +43,9 @@ Default tool names are `free_search`/`free_fetch`/`free_search_test`. To serve b
 "env": { "FS_TOOL_SEARCH": "search", "FS_TOOL_FETCH": "fetch", "FS_TOOL_PROBE": "probe" }
 ```
 
-**Which package should this be?** `@free-search/mcp` and `free-mcp-search` serve identical `free_*` tools — this scoped alias exists for hosts/registries that prefer scoped identifiers; either works. `@websearch/mcp` is the sibling with `web_*` names. The `free-search` npm package is the flagship CLI (also serves MCP via `--mcp`).
+**Which package should this be?** `@free-search/mcp` (this one) is the canonical MCP shell — all family plugins reference it; prefer it for new configs. `free-mcp-search` is the unscoped alias with identical `free_*` tools (use only if a config already points there). `@websearch/mcp` is the sibling with `web_*` names. The `free-search` npm package is the flagship CLI (also serves MCP via `--mcp`).
 
-**Prefer a dedicated plugin instead?** Most family plugin repos (claude/copilot/junie/cline/cursor/vibe-free-search) wrap the `free-mcp-search` sibling — same engine chain, bare `search`/`fetch`/`probe` names, zero-approval installs.
+**Prefer a dedicated plugin instead?** Most family plugin repos (claude/copilot/junie/cline/cursor/vibe-free-search) wrap this canonical package — same engine chain, bare `search`/`fetch`/`probe` names, zero-approval installs.
 
 ## Step 4 — verify installation
 
