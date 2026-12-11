@@ -7,7 +7,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const BIN = new URL("../bin/free-search.js", import.meta.url).pathname;
+const BIN = new URL("../bin/free-search-mcp.js", import.meta.url).pathname;
 
 async function session(exchange, timeoutMs = 90000) {
   const env = { ...process.env, FS_CACHE_DIR: mkdtempSync(join(tmpdir(), "fs-e2e-mcp-")) };

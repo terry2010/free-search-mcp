@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import { spawn } from "node:child_process";
 
-const BIN = new URL("../bin/free-search.js", import.meta.url).pathname;
+const BIN = new URL("../bin/free-search-mcp.js", import.meta.url).pathname;
 const html = (q) => `<html><head><title>${q} - Search</title></head><body><ol id="b_results"><li class="b_algo"><h2><a href="https://example.com/${q}">${q} result one</a></h2><p>${q} snippet one padding text here</p></li><li class="b_algo"><h2><a href="https://example.org/${q}-two">${q} result two</a></h2><p>${q} snippet two more padding text</p></li></ol>${"<!-- serp chrome padding -->".repeat(120)}</body></html>`;
 let server, port, baseEnv;
 before(async () => {
@@ -49,10 +49,10 @@ async function session(exchange) {
   }
 }
 
-test("initialize handshake carries package identity free-mcp-search", async () => {
+test("initialize handshake carries package identity @free-search/mcp", async () => {
   await session(async (send) => {
     const res = await send({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
-    assert.equal(res.result.serverInfo.name, "free-mcp-search");
+    assert.equal(res.result.serverInfo.name, "@free-search/mcp");
     assert.ok(res.result.serverInfo.version);
     assert.ok(res.result.protocolVersion);
   });

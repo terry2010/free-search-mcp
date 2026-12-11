@@ -1,11 +1,11 @@
 {
   "name": "@free-search/mcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Keyless web search MCP server — free multi-engine search/fetch/probe tools for AI coding agents (Claude Code, Cursor, Copilot, any MCP host). No API keys, no accounts. Alias of free-mcp-search.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "free-search-mcp": "./bin/free-search.js"
+    "free-search-mcp": "./bin/free-search-mcp.js"
   },
   "keywords": [
     "ai-agent",
@@ -16,26 +16,34 @@
     "coding-agent",
     "copilot",
     "cursor",
+    "free-search",
+    "grok",
+    "junie",
+    "kilo",
     "keyless",
     "llm",
     "mcp",
     "mcp-server",
     "multi-engine",
     "no-api-key",
+    "opencode",
+    "pi",
     "search-engine",
+    "tavily-alternative",
     "web-search"
   ],
   "files": [
     "bin/",
     "LICENSE",
     "README.md",
-    "llms.txt"
+    "llms.txt",
+    "llms-install.md"
   ],
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "0.2.14"
+    "free-search-core": "0.2.15"
   },
   "repository": {
     "type": "git",

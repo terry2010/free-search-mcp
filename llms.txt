@@ -1,30 +1,45 @@
 # @free-search/mcp
 
-> Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts. Keyless — no API keys, no accounts. Part of the free-search family.
+> Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts. Scoped-name alias of free-mcp-search: same `free_*` tools, scoped package name. Part of the free-search family.
 
-In plain words: this package lets you (or your AI agent) search the web for free. It uses 25 search engines that don't require sign-up, automatically avoids the ones that are failing right now, and can query several at once to cross-check answers.
+In plain words: this package lets you (or your AI agent) search the web for free over MCP. It uses 25 search engines that don't require sign-up, automatically avoids the ones that are failing right now, and can query several at once to cross-check answers. The unscoped `free-search-mcp` name does not exist on npm — the scoped name is required.
 
 ## Install
 
-- `npm install -g @free-search/mcp`  (scoped name — the unscoped `free-search-mcp` does not exist on npm)
+- `npm install -g @free-search/mcp` — or skip installing entirely: MCP hosts run `npx -y @free-search/mcp` directly
 
 ## Use
 
-- Run `free-search-mcp` to start a stdio MCP server, or configure your MCP host with `npx -y @free-search/mcp`
+- MCP host config: `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp"]}}}` — server key name is host-chosen; `free-search` carries the brand namespace
 - MCP tools: `free_search` — args `query` (required), `engine` (optional id or "all" for consensus fan-out), `maxResults` (1-30), `timeRange` (optional freshness filter like "24h", "3d", "1w", or an ISO date); `free_fetch` — args `url` (required), `maxChars` (optional); `free_search_test` — args `engine` (optional, enum of valid engine ids) for a live per-engine health check
-- CLI toggles: `free-search-mcp log on|off|status` (or `npx -y @free-search/mcp log on|off|status`) — opt-in local JSONL evidence log at ~/.free-search/logs/ (off by default; never visible to the model)
+- Tool names are env-overridable: `FS_TOOL_SEARCH`/`FS_TOOL_FETCH`/`FS_TOOL_PROBE` — hosts can serve bare `search`/`fetch`/`probe` names for small models
+- CLI toggle: `free-search-mcp log on|off|status` — opt-in local JSONL evidence log at ~/.free-search/logs/ (off by default; never visible to the model)
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
-
 
 ## Key facts
 
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Zero runtime dependencies beyond free-search-core; Node.js >= 20
+- Zero runtime dependencies beyond free-search-core (bundled in the tarball); Node.js >= 20
 - Fan-out merges duplicate URLs and ranks results seen by multiple engines first
+- **Bin name**: executable is `free-search-mcp` — unique across the family, no collision
+- **Which package?**: `@free-search/mcp` = scoped-name alias of `free-mcp-search` (same `free_*` tools — pick for scoped identifiers); `@websearch/mcp` = `web_*` tool names; `free-search` = flagship CLI that also serves MCP via `--mcp`
 
-## Family links
+## The family — one engine layer, many ways to use it
 
-- https://github.com/terry2010/free-search — flagship CLI + MCP server
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/opencode-free-search — opencode plugin
-- https://github.com/terry2010/pi-free-search — pi coding agent extension
+**This repo** — `@free-search/mcp` on npm: scoped-name alias of the main MCP shell.
+
+**More npm packages** (all keyless, all MIT):
+
+- MCP servers: `free-mcp-search` (main shell — most host plugins wrap this), `@websearch/mcp` (`web_*` names); `free-search` flagship also serves MCP via `--mcp`
+- Terminal CLIs: `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
+- Native plugins (in-process tools, no MCP): `kilo-free-search` (Kilo), `opencode-free-search` (opencode), `pi-free-search` (`pi install npm:pi-free-search -l`)
+- Library: `free-search-core` on npm — the shared engine chain; for developers embedding search
+
+**Host plugin repos** (github.com/terry2010): `claude-free-search` (Claude Code plugin + Codex/Grok marketplaces), `copilot-free-search`, `junie-free-search`, `cline-free-search`, `cursor-free-search`, `vibe-free-search`.
+
+## Links
+
+- README: https://github.com/terry2010/free-search-mcp#readme
+- Issues: https://github.com/terry2010/free-search-mcp/issues
+- npm: https://www.npmjs.com/package/@free-search/mcp
+- Family hub: https://github.com/terry2010/free-search

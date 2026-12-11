@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // stdio MCP server — thin shell over free-search-core (createMcpServer).
-// Also hosts the family-wide debug-log toggle CLI: `free-search log on|off|status`.
+// Also hosts the family-wide debug-log toggle CLI: `free-search-mcp log on|off|status`.
 import { readFileSync } from "node:fs";
 import { createScheduler, normalizeConfig, createMcpServer, logEvent, readDebugConfig, writeDebugConfig, logConfigPaths } from "free-search-core";
 
@@ -25,7 +25,7 @@ if (process.argv[2] === "log") {
     console.log(`log folder:  ${paths.logDir}`);
     if (process.env.FS_LOG) console.log(`FS_LOG override active: ${process.env.FS_LOG}`);
   } else {
-    console.error("usage: free-search log on|off|status");
+    console.error("usage: free-search-mcp log on|off|status");
     process.exit(2);
   }
   process.exit(0);
@@ -38,4 +38,4 @@ logEvent("server-start", { pid: process.pid, version });
 const searchToolName = process.env.FS_TOOL_SEARCH || "free_search";
 const fetchToolName = process.env.FS_TOOL_FETCH || "free_fetch";
 const probeToolName = process.env.FS_TOOL_PROBE || "free_search_test";
-await createMcpServer({ scheduler, cfg, fetchToolName, searchToolName, probeToolName, serverInfo: { name: "free-mcp-search", version } }).serve();
+await createMcpServer({ scheduler, cfg, fetchToolName, searchToolName, probeToolName, serverInfo: { name: "@free-search/mcp", version } }).serve();
