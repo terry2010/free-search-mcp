@@ -1,5 +1,7 @@
 # @free-search/mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-terry2010-free-search-mcp-c5436f29/badge.svg)](https://www.tensorblock.co/mcp/servers/github-terry2010-free-search-mcp-c5436f29)
+
 [![npm](https://img.shields.io/npm/v/@free-search/mcp)](https://www.npmjs.com/package/@free-search/mcp)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
